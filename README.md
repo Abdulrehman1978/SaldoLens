@@ -48,7 +48,7 @@ Beide Formate verwenden **Semikolon und EUR**. Beim aktuellen Format werden nur 
 
 1. Öffne die DKB-CSV bei Bedarf in einem Texteditor und vergleiche die Kopfzeilen mit der Tabelle oben. Fehlen die Kontodaten oder Spaltenüberschriften, lade den Originalexport erneut herunter.
 2. Wähle **CSV importieren** und öffne die Datei. Die Meldung zeigt neue Buchungen, Dubletten und Fälle zur Prüfung. Unter **Buchungen → Papierkorb & Importe** findest du die Importhistorie.
-3. Sind Fälle offen, öffne die [Detailprüfung im Finanzassistenten](http://localhost:8765/assistant) und wähle **Offen und einzeln zu klären**. Vergleiche bei einer möglichen Dublette die neue Zeile mit den Vergleichszeilen. Wähle **Als Dublette ausschließen** oder **Eigenständige Buchung behalten**. Bei Unsicherheit kannst du den Fall zurückstellen.
+3. Sind Fälle offen, öffne die [Detailprüfung im Finanzassistenten](http://localhost:8765/assistant) und wähle **Offen und einzeln zu klären**. Vergleiche bei einer möglichen Dublette die neue Zeile mit den Vergleichszeilen. Entscheide, ob du die neue Zeile als Dublette verwerfen oder als eigenständige Buchung übernehmen möchtest. Bei Unsicherheit kannst du den Fall zurückstellen.
 
 Beispiel mit erfundenen Daten: Enthält dein erster Export nur eine gebuchte Zahlung über 12,34 € an den Testladen, erscheint eine neue Buchung. Beim erneuten Import derselben Datei bleibt es bei einer Buchung. [Datenschutz und Sicherheit](#datenschutz-und-sicherheit).
 

@@ -4,7 +4,7 @@ Kleine, nachvollziehbare Änderungen sind willkommen. Beschreibe im Pull Request
 
 ## Lokal testen
 
-Unter Windows mit Python 3.14; zusätzliche Python-Pakete sind nicht nötig. Schnelle Tests wie in der CI, ohne Browser und Ollama:
+Unter Windows mit Python 3.14; zusätzliche Python-Pakete sind nicht nötig. Der CI-Check **Windows / Python 3.14** läuft bei Pull Requests gegen `main` und nach Änderungen auf `main`. Dieselben schnellen Tests kannst du lokal ohne Browser und Ollama ausführen:
 
 ```powershell
 py -3.14 -m compileall -q .

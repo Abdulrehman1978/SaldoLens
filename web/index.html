@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>SaldoLens · Finanzdashboard</title><link rel="stylesheet" href="/style.css"><script src="/selection.js" defer></script><script src="/analytics.js" defer></script><script src="/ui.js" defer></script><script src="/quality.js" defer></script><script src="/trash.js" defer></script>
+</head>
+<body><div class="shell">
+  <aside class="rail"><a class="brand" href="#overview"><span class="mark" aria-hidden="true">◐</span> SaldoLens</a><p>PRIVATE FINANZEN</p>
+    <nav aria-label="Hauptnavigation"><a href="#overview" data-view="overview">▥ &nbsp; Übersicht</a><a href="#analytics" data-view="analytics">◫ &nbsp; Analysen</a><a href="#ledger" data-view="ledger">☷ &nbsp; Buchungen</a><a href="#assistant" data-view="quality">◈ &nbsp; Finanzassistent</a><a href="#tax" data-view="tax">▤ &nbsp; Steuer</a></nav>
+    <div class="rail-bottom"><label class="button import">＋ CSV importieren<input id="files" type="file" accept=".csv" multiple></label><a href="/api/backup" class="button">↓ Backup herunterladen</a><span>● Lokal auf diesem Rechner</span></div>
+  </aside>
+  <main><header><div><div class="eyebrow">KONTOBLICK / FINANZEN</div><h1 id="title">Übersicht</h1><p id="subtitle"></p></div><div id="scope"></div></header><div id="notice" role="status" aria-live="polite"></div><div id="content">Buchungen werden geladen …</div></main>
+</div><dialog id="details"></dialog></body></html>

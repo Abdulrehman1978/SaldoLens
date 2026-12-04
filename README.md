@@ -44,9 +44,13 @@ py -3.14 app.py         # ab dann: normal starten
 
 Beide Formate verwenden **Semikolon und EUR**. Beim aktuellen Format werden nur gebuchte Umsätze gelesen. Andere Banken, andere DKB-Produkte, Fremdwährungen und beliebige Tabellen-CSV werden nicht unterstützt.
 
-1. Exportiere die Umsätze deines DKB-Girokontos als CSV und wähle in SaldoLens **CSV importieren**.
-2. Prüfe offene Importfälle und Zuordnungen im **Finanzassistenten**. Die Originaldatei bleibt unverändert. Identische Dateien werden erkannt; mehrdeutige Überschneidungen bleiben zur Prüfung offen.
-3. Unter **Buchungen → Papierkorb & Importe** findest du die Importhistorie.
+### Erster CSV-Import
+
+1. Öffne die DKB-CSV bei Bedarf in einem Texteditor und vergleiche die Kopfzeilen mit der Tabelle oben. Fehlen die Kontodaten oder Spaltenüberschriften, lade den Originalexport erneut herunter.
+2. Wähle **CSV importieren** und öffne die Datei. Die Meldung zeigt neue Buchungen, Dubletten und Fälle zur Prüfung. Unter **Buchungen → Papierkorb & Importe** findest du die Importhistorie.
+3. Sind Fälle offen, öffne die [Detailprüfung im Finanzassistenten](http://localhost:8765/assistant) und wähle **Offen und einzeln zu klären**. Vergleiche bei einer möglichen Dublette die neue Zeile mit den Vergleichszeilen. Wähle **Als Dublette ausschließen** oder **Eigenständige Buchung behalten**. Bei Unsicherheit kannst du den Fall zurückstellen.
+
+Beispiel mit erfundenen Daten: Enthält dein erster Export nur eine gebuchte Zahlung über 12,34 € an den Testladen, erscheint eine neue Buchung. Beim erneuten Import derselben Datei bleibt es bei einer Buchung. [Datenschutz und Sicherheit](#datenschutz-und-sicherheit).
 
 Fehlende Exportmonate bedeuten nicht null Umsatz. Automatische Kategorien und erkannte Verträge sind Hinweise, keine bestätigten Zuordnungen.
 

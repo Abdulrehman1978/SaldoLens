@@ -11,8 +11,8 @@ from finance import ROOT
 from review_app import IntegratedHandler, ReviewHandler, bootstrap, existing_ledger
 from review_engine import apply, dataset
 from contextlib import closing
-from test_finance import A, modern
-from test_review import dated
+from .test_finance import A, modern
+from .test_review import dated
 
 SCRIPT = '''
 const wait = async check => {
@@ -256,7 +256,7 @@ class BrowserTest(unittest.TestCase):
                     self.send(200,html,'text/html; charset=utf-8')
                 elif path=='/booking-test.js' and self.allowed(): self.send(200,BOOKING_SCRIPT.encode(),'text/javascript')
                 else: super().do_GET()
-        from test_finance import B
+        from .test_finance import B
         with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as folder:
             root=Path(folder); path=root/'synthetic.sqlite3'
             (root/'a.csv').write_bytes(modern(A,*(dated(f'-{i}',2) for i in range(1,44)),dated('-100',3),dated('-201',4),dated('-202',5)))

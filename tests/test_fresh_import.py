@@ -7,7 +7,7 @@ from pathlib import Path
 
 from finance import DB
 from fresh_import import import_source, open_ledger, summary
-from test_finance import A, booking, modern
+from .test_finance import A, booking, modern
 
 
 class FreshImportTests(unittest.TestCase):

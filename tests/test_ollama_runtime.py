@@ -13,8 +13,8 @@ import ollama_runtime as ollama
 from quality_models import check_model
 from quality_worker import read, run
 from quality_review import write_json
-from test_quality_assistant import fixture
-from test_quality_modes import LocalFixture
+from .test_quality_assistant import fixture
+from .test_quality_modes import LocalFixture
 
 
 class OllamaRuntimeTests(TestCase):

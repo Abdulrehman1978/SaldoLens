@@ -8,10 +8,16 @@ Unter Windows mit Python 3.14; zusätzliche Python-Pakete sind nicht nötig. Der
 
 ```powershell
 py -3.14 -m compileall -q .
-py -3.14 -B -c "from pathlib import Path; import unittest; modules = sorted(p.stem for p in Path('.').glob('test_*.py') if not p.stem.endswith('_browser')); unittest.main(module=None, argv=['unittest', *modules])"
+py -3.14 -B -m unittest discover -s tests -t .
 ```
 
-Optional: `py -3.14 -B -m unittest test_review_browser test_analytics_browser test_quality_browser test_trash_browser`. Die Browser-Tests benötigen Chrome; bei Bedarf `CHROME_BIN` auf die ausführbare Datei setzen. Der Finanzaudit läuft in der Testsuite gegen synthetische Quellen. Beim separaten Audit in Tests immer temporäre, synthetische Pfade über `--db` und `--sources` wählen, nicht die produktiven Standardpfade.
+Führe die Befehle im Projektordner aus. `unittest` lädt `tests/test_*.py` über das Paket `tests`. Die Browser-Tests (`tests/browser_*.py`) laufen separat und benötigen Chrome; bei Bedarf `CHROME_BIN` auf die ausführbare Datei setzen:
+
+```powershell
+py -3.14 -B -m unittest discover -s tests -t . -p 'browser_*.py'
+```
+
+Der Finanzaudit läuft in der Testsuite gegen synthetische Quellen. Beim separaten Audit in Tests immer temporäre, synthetische Pfade über `--db` und `--sources` wählen, nicht die produktiven Standardpfade.
 
 ## Daten und Rechte
 

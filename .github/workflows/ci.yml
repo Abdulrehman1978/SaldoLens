@@ -27,7 +27,4 @@ jobs:
       - name: Python syntax
         run: python -m compileall -q .
       - name: Tests (no browser or Ollama)
-        run: >-
-          python -B -c "from pathlib import Path; import unittest;
-          modules = sorted(p.stem for p in Path('.').glob('test_*.py') if not p.stem.endswith('_browser'));
-          unittest.main(module=None, argv=['unittest', *modules])"
+        run: python -B -m unittest discover -s tests -t .

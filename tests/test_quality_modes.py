@@ -11,9 +11,9 @@ from quality_review import write_json
 from quality_worker import run
 from review_app import bootstrap, existing_ledger
 from review_dashboard import change, dashboard
-from test_finance import A, modern
-from test_quality_assistant import command, fixture, report
-from test_review import dated
+from .test_finance import A, modern
+from .test_quality_assistant import command, fixture, report
+from .test_review import dated
 
 
 class LocalFixture:

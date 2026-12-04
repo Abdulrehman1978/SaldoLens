@@ -12,9 +12,9 @@ from fresh_import import import_source
 from quality_review import first_pass, write_json
 from review_app import IntegratedHandler, bootstrap, existing_ledger
 from review_engine import scan
-from test_finance import A, modern
-from test_review import dated
-from test_review_browser import find_chrome
+from .browser_review import find_chrome
+from .test_finance import A, modern
+from .test_review import dated
 
 ORIGINAL=dated('-10',2,party='EDEKA')
 UPLOAD=modern(A,ORIGINAL,dated('-100',3,party='Arztpraxis',memo='Behandlung'))

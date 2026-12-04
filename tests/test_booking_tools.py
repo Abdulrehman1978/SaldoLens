@@ -6,8 +6,8 @@ from contextlib import closing
 from review_app import bootstrap, existing_ledger
 from review_dashboard import dashboard, change
 from review_engine import apply, scan
-from test_finance import A, B, modern
-from test_review import dated
+from .test_finance import A, B, modern
+from .test_review import dated
 
 
 class BookingToolsTests(unittest.TestCase):

@@ -10,9 +10,9 @@ from finance import ROOT
 from review_app import IntegratedHandler, bootstrap, existing_ledger
 from review_engine import apply
 from review_dashboard import dashboard
-from test_finance import A, modern
-from test_review import dated
-from test_review_browser import find_chrome
+from .browser_review import find_chrome
+from .test_finance import A, modern
+from .test_review import dated
 
 SCRIPT=r'''
 const wait=async f=>{for(let i=0;i<110;i++){if(f())return;await new Promise(r=>setTimeout(r,35));}throw Error('timeout: '+location.hash);};

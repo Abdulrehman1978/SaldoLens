@@ -11,8 +11,8 @@ from finance import ROOT
 from quality_review import first_pass, write_json
 from quality_v2 import VERSION
 from review_app import IntegratedHandler
-from test_quality_assistant import fixture
-from test_review_browser import find_chrome
+from .browser_review import find_chrome
+from .test_quality_assistant import fixture
 
 SCRIPT=r'''
 (async()=>{

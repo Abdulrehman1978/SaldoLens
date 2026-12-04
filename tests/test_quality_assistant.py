@@ -14,8 +14,8 @@ from quality_v2 import VERSION
 from review_app import bootstrap, existing_ledger
 from review_dashboard import dashboard, change
 from review_engine import apply
-from test_finance import A, modern
-from test_review import dated
+from .test_finance import A, modern
+from .test_review import dated
 
 
 def fixture(root, publish=True, external=False):

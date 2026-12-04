@@ -9,8 +9,8 @@ from quality_review import connect_read,raw_rows,token
 from quality_v2 import ModelV2, VERSION, candidate, checkpoint, inputs, objective_metrics, sample, score_independent, validate
 from review_app import bootstrap,existing_ledger
 from review_engine import apply
-from test_finance import A,B,modern
-from test_review import dated
+from .test_finance import A,B,modern
+from .test_review import dated
 
 
 class QualityV2Tests(TestCase):

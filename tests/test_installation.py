@@ -13,7 +13,7 @@ from threading import Thread
 import unittest
 from urllib.parse import quote
 
-from test_finance import A, booking, modern
+from .test_finance import A, booking, modern
 
 
 class CleanInstallationTests(unittest.TestCase):
@@ -21,10 +21,9 @@ class CleanInstallationTests(unittest.TestCase):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         self.root = Path(temp.name)
-        source = Path(__file__).resolve().parent
+        source = Path(__file__).resolve().parents[1]
         for path in source.glob('*.py'):
-            if not path.name.startswith('test_'):
-                shutil.copyfile(path, self.root / path.name)
+            shutil.copyfile(path, self.root / path.name)
         shutil.copytree(source / 'web', self.root / 'web')
         self.db = self.root / '.finance-review' / 'review.sqlite3'
         self.env = dict(os.environ, PYTHONIOENCODING='utf-8')

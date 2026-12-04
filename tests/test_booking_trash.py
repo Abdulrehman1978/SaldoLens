@@ -11,8 +11,8 @@ from quality_review import first_pass
 from review_app import bootstrap, existing_ledger
 from review_dashboard import change, dashboard
 from review_engine import apply, dataset, scan
-from test_finance import A,B,modern
-from test_review import dated
+from .test_finance import A,B,modern
+from .test_review import dated
 
 
 def action(db,op,ids=None,source=None):

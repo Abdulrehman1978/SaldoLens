@@ -8,8 +8,8 @@ from quality_review import (benchmark, compare, evaluation_sample, first_pass, r
                             report_for, score_sample, token)
 from review_app import bootstrap, existing_ledger
 from review_engine import apply
-from test_finance import A, modern
-from test_review import dated
+from .test_finance import A, modern
+from .test_review import dated
 
 
 class QualityReviewTest(unittest.TestCase):

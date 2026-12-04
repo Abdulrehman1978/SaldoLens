@@ -11,7 +11,7 @@ from urllib.request import Request, urlopen
 from fresh_import import import_source, open_ledger
 from review_app import ReviewHandler, bootstrap
 from review_engine import apply, dataset, learning_preview, prepare, safe_preview, scan, state
-from test_finance import A, B, booking, modern
+from .test_finance import A, B, booking, modern
 
 
 def dated(n, day, **fields):

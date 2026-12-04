@@ -12,7 +12,7 @@ from review_app import IntegratedHandler, bootstrap, initialize
 from review_engine import apply, dataset, safe_preview, scan
 from review_dashboard import dashboard
 from review_storage import VERSION, check, copy_verified, daily_backup
-from test_finance import A, booking, modern
+from .test_finance import A, booking, modern
 
 
 class StorageTests(unittest.TestCase):

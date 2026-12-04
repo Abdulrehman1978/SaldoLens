@@ -2,6 +2,7 @@ import json
 import sqlite3
 import tempfile
 import unittest
+from codecs import BOM_UTF8
 from contextlib import closing
 from pathlib import Path
 
@@ -29,6 +30,29 @@ class FreshImportTests(unittest.TestCase):
         pending = self.db.execute('SELECT * FROM duplicate_candidates').fetchone()
         self.assertEqual((pending['booking_id'],pending['candidate_id'],pending['exact_fingerprint']), (evidence[2]['booking_id'],evidence[0]['booking_id'],0))
         self.assertEqual(summary(self.db)['reviewed'],0)
+
+    def test_utf8_bom_overlap_preserves_booking_and_both_source_rows(self):
+        # Derselbe synthetische Export, einmal mit und einmal ohne UTF-8-BOM.
+        row = booking('-1.234,56', party='Prüfbüro', memo='"Muster; Größe ""S"""')
+        with_bom = modern(A, row)
+        self.assertTrue(import_source(self.db, 'mit-bom.csv', with_bom))
+        self.assertTrue(import_source(self.db, 'ohne-bom.csv', with_bom.removeprefix(BOM_UTF8)))
+
+        bookings = self.db.execute('SELECT id, day, cents, party, memo FROM bookings').fetchall()
+        self.assertEqual(len(bookings), 1)
+        booking_id, day, cents, party, memo = bookings[0]
+        self.assertEqual((day, cents, party, memo),
+                         ('2025-01-02', -123456, 'Prüfbüro', 'Muster; Größe "S"'))
+
+        evidence = self.db.execute('''
+            SELECT s.name, r.line, r.outcome, r.booking_id
+            FROM source_rows AS r JOIN sources AS s ON s.id = r.source_id
+            ORDER BY s.id
+        ''')
+        self.assertEqual([tuple(r) for r in evidence], [
+            ('mit-bom.csv', 4, 'booking', booking_id),
+            ('ohne-bom.csv', 4, 'overlap', booking_id),
+        ])
 
     def test_repeated_same_file_rows_remain_distinct(self):
         row = booking('-10')

@@ -9,6 +9,9 @@ on:
 permissions:
   contents: read
 
+env:
+  PYTHON_VERSION: '3.14'
+
 jobs:
   windows-tests:
     name: Windows / Python 3.14
@@ -20,7 +23,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
-          python-version: '3.14'
+          python-version: ${{ env.PYTHON_VERSION }}
       - name: Python syntax
         run: python -m compileall -q .
       - name: Tests (no browser or Ollama)

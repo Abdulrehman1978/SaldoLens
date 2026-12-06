@@ -99,6 +99,62 @@ class FreshImportTests(unittest.TestCase):
             with closing(open_ledger(fresh)) as db:
                 self.assertEqual(summary(db)['rows']['booking'],1)
 
+    def test_empty_metadata_only_and_missing_header_inputs_fail_cleanly(self):
+        cases = [
+            (
+                'empty.csv',
+                b'',
+                'Buchungskopf nicht gefunden; Datei wurde nicht importiert.',
+            ),
+            (
+                'metadata-only.csv',
+                f'Girokonto;{A}\nZeitraum;01.01.2025 - 31.01.2025\n'.encode('utf-8-sig'),
+                'Buchungskopf nicht gefunden; Datei wurde nicht importiert.',
+            ),
+            (
+                'missing-header.csv',
+                f'Girokonto;{A}\nDatum;Betrag\n02.01.2025;-10,00\n'.encode('utf-8-sig'),
+                'Buchungskopf nicht gefunden; Datei wurde nicht importiert.',
+            ),
+            (
+                'unsupported-header.csv',
+                f'Girokonto;{A}\nBuchungsdatum;Unbekannt\n02.01.2025;-10,00\n'.encode('utf-8-sig'),
+                'Exportformat, Konto oder Buchungskopf nicht unterstützt.',
+            ),
+        ]
+
+        for name, blob, expected_error in cases:
+            with self.subTest(name=name):
+                self.assertTrue(import_source(self.db, name, blob))
+                source = self.db.execute(
+                    'SELECT format, account, error FROM sources WHERE name=?',
+                    (name,),
+                ).fetchone()
+                self.assertIsNone(source['format'])
+                self.assertIsNone(source['account'])
+                self.assertEqual(source['error'], expected_error)
+
+        self.assertEqual(self.db.execute('SELECT count(*) FROM bookings').fetchone()[0], 0)
+        self.assertEqual(self.db.execute('SELECT count(*) FROM source_rows').fetchone()[0], 0)
+        before_valid = summary(self.db)
+        self.assertEqual(before_valid['sources'], len(cases))
+        self.assertEqual(before_valid['source_warnings'], len(cases))
+        self.assertEqual(before_valid['accounts'], 0)
+        self.assertEqual(before_valid['rows']['booking'], 0)
+        self.assertTrue(import_source(self.db, 'valid.csv', modern(A, booking('-10,00', memo='Gültig'))))
+        valid_source = self.db.execute(
+            'SELECT format, error FROM sources WHERE name=?',
+            ('valid.csv',),
+        ).fetchone()
+        self.assertEqual(valid_source['format'], 'modern')
+        self.assertIsNone(valid_source['error'])
+        self.assertEqual(self.db.execute('SELECT count(*) FROM bookings').fetchone()[0], 1)
+        after_valid = summary(self.db)
+        self.assertEqual(after_valid['sources'], len(cases) + 1)
+        self.assertEqual(after_valid['source_warnings'], len(cases))
+        self.assertEqual(after_valid['accounts'], 1)
+        self.assertEqual(after_valid['rows']['booking'], 1)
+
 
 if __name__ == '__main__':
     unittest.main()

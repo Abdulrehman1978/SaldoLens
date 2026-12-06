@@ -92,9 +92,15 @@ py -3.14 review_storage.py "C:\Pfad\zum\Backup.sqlite3" .finance-review/restored
 
 Bewahre die bisherige `review.sqlite3` und ggf. ihre `-wal`- und `-shm`-Dateien gemeinsam separat auf. Benenne erst dann `restored.sqlite3` in `review.sqlite3` um und starte SaldoLens. Bei Unsicherheit nicht überschreiben oder initialisieren.
 
+## Contribute to SaldoLens · Contributors welcome!
+
+**New to the project?** Start with a [good first issue](https://github.com/AndManGames/SaldoLens/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) or explore [help wanted tasks](https://github.com/AndManGames/SaldoLens/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22). Contributions to tests, documentation, accessibility and the Python/JavaScript codebase are welcome.
+
+**Contributor communication is in English; the application UI remains in German.** You do not need a DKB account or German banking data to contribute. Please read [CONTRIBUTING.md](CONTRIBUTING.md), use only fully synthetic examples, and submit a focused pull request. [Report a bug or suggest a feature](https://github.com/AndManGames/SaldoLens/issues/new/choose). Report security vulnerabilities privately using [SECURITY.md](SECURITY.md).
+
 ## Mitmachen und Lizenz
 
-Kleine Beiträge auf Deutsch oder Englisch sind willkommen. [CONTRIBUTING.md](CONTRIBUTING.md) erklärt Tests und Pull Requests. Für Bugs und Vorschläge nutze die [Issue-Formulare](https://github.com/AndManGames/SaldoLens/issues/new/choose) und verwende ausschließlich künstliche Daten. Sicherheitsprobleme bitte nicht öffentlich melden.
+Beiträge sind willkommen! GitHub-Issues, Pull Requests und Reviews werden auf Englisch geführt; die Benutzeroberfläche bleibt deutschsprachig. Einstieg und Regeln stehen in [CONTRIBUTING.md](CONTRIBUTING.md). Verwende ausschließlich vollständig erfundene Testdaten.
 
 Der Quellcode steht unter der [MIT-Lizenz](LICENSE). Ollama und Modelle sind nicht enthalten und behalten ihre eigenen Lizenzen.
 

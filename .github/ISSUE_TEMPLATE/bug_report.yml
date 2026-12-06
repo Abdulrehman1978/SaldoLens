@@ -1,47 +1,49 @@
-name: Bug Report
-description: Melde einen reproduzierbaren Fehler in SaldoLens.
+name: Bug report
+description: Report a reproducible problem in SaldoLens.
 body:
   - type: markdown
     attributes:
       value: |
-        **Dieses Issue ist öffentlich.** Veröffentliche keine echten Bankdaten, CSVs,
-        Datenbanken, KI-Logs oder privaten Screenshots. Nutze nur vollständig erfundene Beispiele.
-        Schwachstellen bitte vertraulich nach [SECURITY.md](https://github.com/AndManGames/SaldoLens/blob/main/SECURITY.md) melden.
+        **This issue is public.** Do not share real banking data, CSV exports,
+        databases, backups, AI logs or screenshots from a private installation.
+        Use entirely fabricated examples. Report vulnerabilities privately as
+        described in [SECURITY.md](https://github.com/AndManGames/SaldoLens/blob/main/SECURITY.md).
+        The SaldoLens user interface is intentionally German-language; issue discussion can be in English.
   - type: input
     id: operating-system
     attributes:
-      label: Betriebssystem
-      placeholder: z. B. Windows 11 24H2
+      label: Operating system
+      placeholder: e.g. Windows 11 24H2
     validations:
       required: true
   - type: input
     id: python-version
     attributes:
-      label: Python-Version
-      placeholder: Ausgabe von py -3.14 --version
+      label: Python version
+      placeholder: Output of py -3.14 --version
     validations:
       required: true
   - type: textarea
     id: reproduction
     attributes:
-      label: Schritte zum Reproduzieren
-      description: Nenne möglichst auch die SaldoLens-Version oder den Commit. Was passiert nach diesen Schritten?
+      label: Steps to reproduce
+      description: Include the SaldoLens version or commit and describe the observed behavior.
       placeholder: |
         1. ...
         2. ...
-        Tatsächliches Verhalten: ...
+        Actual behavior: ...
     validations:
       required: true
   - type: textarea
     id: expected
     attributes:
-      label: Erwartetes Verhalten
+      label: Expected behavior
     validations:
       required: true
   - type: checkboxes
     id: privacy
     attributes:
-      label: Datenschutz
+      label: Privacy confirmation
       options:
-        - label: Mein Beitrag enthält keine echten Bankdaten, CSVs, Datenbanken, KI-Logs oder privaten Screenshots.
+        - label: My report contains no real financial data, bank exports, databases, backups, AI logs, credentials or private screenshots.
           required: true

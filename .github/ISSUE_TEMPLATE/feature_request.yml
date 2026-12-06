@@ -1,30 +1,31 @@
-name: Feature Request
-description: Schlage eine Verbesserung für SaldoLens vor.
+name: Feature request
+description: Suggest an improvement to SaldoLens.
 body:
   - type: markdown
     attributes:
       value: |
-        **Dieses Issue ist öffentlich.** Veröffentliche keine echten Bankdaten, CSVs,
-        Datenbanken, KI-Logs oder privaten Screenshots. Nutze nur vollständig erfundene Beispiele.
-        Hinweise zum Mitmachen stehen in [CONTRIBUTING.md](https://github.com/AndManGames/SaldoLens/blob/main/CONTRIBUTING.md).
+        **This issue is public.** Use only fictitious examples and never attach
+        real bank exports, financial data, databases, backups, AI logs or private screenshots.
+        Please read [CONTRIBUTING.md](https://github.com/AndManGames/SaldoLens/blob/main/CONTRIBUTING.md).
+        The user interface intentionally remains in German.
   - type: textarea
     id: problem
     attributes:
-      label: Was möchtest du einfacher erledigen können?
-      description: Beschreibe den Anwendungsfall und was heute im Weg steht.
+      label: Problem or use case
+      description: What are you trying to achieve, and what is currently difficult?
     validations:
       required: true
   - type: textarea
     id: suggestion
     attributes:
-      label: Vorgeschlagene Verbesserung
-      description: Wie sollte sich SaldoLens verhalten? Du kannst auch Alternativen nennen.
+      label: Proposed improvement
+      description: How should SaldoLens behave? Alternatives are welcome.
     validations:
       required: true
   - type: checkboxes
     id: privacy
     attributes:
-      label: Datenschutz
+      label: Privacy confirmation
       options:
-        - label: Mein Beitrag enthält keine echten Bankdaten, CSVs, Datenbanken, KI-Logs oder privaten Screenshots.
+        - label: My request contains no real financial data, bank exports, databases, backups, AI logs, credentials or private screenshots.
           required: true

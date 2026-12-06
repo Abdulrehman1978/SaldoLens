@@ -41,6 +41,10 @@ py -3.14 -B -m unittest discover -s tests -t . -p 'browser_*.py'
 
 When running `audit_finances.py` manually for tests, always provide disposable synthetic locations via `--db` and `--sources`; **never use the default paths for contributor testing**.
 
+## Community standards
+
+Please follow our [Code of Conduct](CODE_OF_CONDUCT.md) in issues, pull requests, code reviews, and other project discussions. Report abuse using the private or GitHub reporting paths described there; do not post sensitive allegations publicly.
+
 ## Privacy and security
 
 - **Never attach or commit real banking exports, CSVs, transactions, SQLite databases, backups, audit results, AI logs/artifacts, access credentials, or screenshots from a private installation.** Redacting names alone is not sufficient. Generate completely fictional account identifiers and transaction data.

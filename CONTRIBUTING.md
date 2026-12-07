@@ -22,6 +22,10 @@ You do not need a German bank account to contribute. Use synthetic data for ever
 3. Run the existing tests using a fresh or temporary **synthetic** dataset. Never use your personal banking data for contributor work.
 4. Open a pull request against `main`. CI and maintainer review are required before merging. Do not expect write or merge access.
 
+## Codebase overview
+
+See [Architecture](docs/architecture.md) for the import-to-dashboard flow and where to start debugging.
+
 ## Local checks
 
 Windows and **Python 3.14** are the documented development baseline. No third-party Python packages are needed for the standard test suite. Run these commands in the repository root:

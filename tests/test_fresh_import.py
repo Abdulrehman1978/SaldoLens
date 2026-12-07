@@ -65,12 +65,30 @@ class FreshImportTests(unittest.TestCase):
         self.assertEqual(summary(self.db)['rows']['suspect'],1)
         self.assertEqual(self.db.execute('SELECT count(*) FROM duplicate_candidates').fetchone()[0],2)
 
-    def test_bad_row_is_logged_and_good_rows_survive(self):
-        import_source(self.db,'damaged.csv',modern(A,booking('-10'),booking('ungültig'),booking('15')))
-        rows = list(self.db.execute('SELECT line,outcome,booking_id FROM source_rows ORDER BY line'))
-        self.assertEqual([(r['line'],r['outcome']) for r in rows],[(4,'booking'),(5,'error'),(6,'booking')])
-        self.assertIsNone(rows[1]['booking_id'])
-        self.assertEqual(summary(self.db)['reviewed'],0)
+    def test_invalid_dates_and_amounts_are_logged_without_losing_valid_rows(self):
+        invalid_date = booking('-20').replace('02.01.2025', '31.02.2025')
+        import_source(
+            self.db,
+            'damaged.csv',
+            modern(A, booking('-10'), invalid_date, booking('12,345'), booking('1.2.3'), booking('15')),
+        )
+        rows = list(self.db.execute(
+            'SELECT line,outcome,booking_id,error FROM source_rows ORDER BY line'
+        ))
+        self.assertEqual(
+            [(row['line'], row['outcome']) for row in rows],
+            [(4, 'booking'), (5, 'error'), (6, 'error'), (7, 'error'), (8, 'booking')],
+        )
+        for row in rows[1:4]:
+            self.assertIsNone(row['booking_id'])
+            self.assertEqual(row['error'], 'Nicht unterstützte Buchungszeile.')
+        bookings = list(self.db.execute('SELECT day,cents FROM bookings ORDER BY id'))
+        self.assertEqual([(row['day'], row['cents']) for row in bookings], [
+            ('2025-01-02', -1000),
+            ('2025-01-02', 1500),
+        ])
+        self.assertEqual(summary(self.db)['rows']['error'], 3)
+        self.assertEqual(summary(self.db)['reviewed'], 0)
 
     def test_multiline_record_tracks_physical_start_line(self):
         blob = modern(A,booking('-10',memo='"erste Zeile\nzweite Zeile"'),booking('10'))

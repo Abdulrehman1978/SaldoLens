@@ -84,13 +84,9 @@ Papierkorb und Import-Rücknahme blenden Buchungen aus; sie löschen keine Rohda
 
 ### Backup und Wiederherstellung
 
-**Backup herunterladen** erstellt eine konsistente Kopie. Beende SaldoLens zur Wiederherstellung vollständig. Kopiere die Sicherung zuerst in eine **neue** Datei und lass sie prüfen:
-
-```powershell
-py -3.14 review_storage.py "C:\Pfad\zum\Backup.sqlite3" .finance-review/restored.sqlite3
-```
-
-Bewahre die bisherige `review.sqlite3` und ggf. ihre `-wal`- und `-shm`-Dateien gemeinsam separat auf. Benenne erst dann `restored.sqlite3` in `review.sqlite3` um und starte SaldoLens. Bei Unsicherheit nicht überschreiben oder initialisieren.
+Mit **Backup herunterladen** erstellst du eine konsistente Sicherung.
+Die [Anleitung zur Wiederherstellung](docs/backup-restore.md) erklärt, wie du die
+Sicherung in einer neuen Datei prüfst, und enthält ein Beispiel mit Testdaten.
 
 ## Contribute to SaldoLens · Contributors welcome!
 

@@ -215,7 +215,61 @@ ETF_SCRIPT = '''
 '''
 
 
+CSV_FOCUS_SCRIPT = """
+(function checkFocus() {
+  if (!document.querySelector('#progressPanel h2')) {
+    setTimeout(checkFocus, 50);
+    return;
+  }
+  const input = document.querySelector('#csv');
+  const label = input.closest('.import');
+  input.focus({preventScroll: true});
+  input.scrollIntoView({block: 'nearest'});
+  const bounds = label.getBoundingClientRect();
+  const outline = getComputedStyle(label);
+  const edge = parseFloat(outline.outlineWidth) + parseFloat(outline.outlineOffset);
+  const visible = bounds.top - edge >= 0 && bounds.bottom + edge <= innerHeight;
+  document.body.dataset.browserResult =
+    document.activeElement === input && outline.outlineStyle !== 'none' && visible
+      ? 'csv-focus-visible'
+      : `csv-focus-clipped: ${Math.round(bounds.top)}–${Math.round(bounds.bottom)} of ${innerHeight}`;
+})();
+"""
+
+
 class BrowserTest(unittest.TestCase):
+    @unittest.skipUnless(find_chrome(), 'Chrome nicht verfügbar: CHROME_BIN setzen')
+    def test_csv_focus_indicator_visible_in_short_window(self):
+        class FixtureHandler(IntegratedHandler):
+            def do_GET(self):
+                if self.path == '/assistant' and self.allowed():
+                    script = b'<script defer src="/csv-focus-test.js"></script>'
+                    html = (ROOT / 'web/review.html').read_bytes().replace(b'</head>', script + b'</head>')
+                    self.send(200, html, 'text/html; charset=utf-8')
+                elif self.path == '/csv-focus-test.js' and self.allowed():
+                    self.send(200, CSV_FOCUS_SCRIPT.encode(), 'text/javascript')
+                else:
+                    super().do_GET()
+
+        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as folder:
+            root = Path(folder)
+            with HTTPServer(('127.0.0.1', 0), FixtureHandler) as server:
+                server.db_path = root / 'synthetic.sqlite3'
+                bootstrap(server.db_path, root)
+                thread = threading.Thread(target=server.serve_forever, daemon=True)
+                thread.start()
+                try:
+                    result = subprocess.run([
+                        str(find_chrome()), '--headless', '--disable-gpu', '--disable-background-networking',
+                        '--no-first-run', '--window-size=1280,360', f'--user-data-dir={root / "chrome"}',
+                        '--virtual-time-budget=3000', '--dump-dom', f'http://127.0.0.1:{server.server_port}/assistant',
+                    ], capture_output=True, timeout=30)
+                    dom = result.stdout.decode(errors='replace')
+                    self.assertIn('data-browser-result="csv-focus-visible"', dom)
+                finally:
+                    server.shutdown()
+                    thread.join()
+
     @unittest.skipUnless(find_chrome(),'Chrome nicht verfügbar: CHROME_BIN setzen')
     def test_etf_group_external_transfer_with_preview_and_exception(self):
         class FixtureHandler(IntegratedHandler):

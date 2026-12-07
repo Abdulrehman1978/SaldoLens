@@ -8,6 +8,9 @@ from pathlib import Path
 
 from finance import DB
 from fresh_import import import_source, open_ledger, summary
+from review_app import bootstrap, existing_ledger
+from review_dashboard import dashboard
+from review_engine import apply, scan
 from .test_finance import A, booking, modern
 
 
@@ -154,6 +157,58 @@ class FreshImportTests(unittest.TestCase):
         self.assertEqual(after_valid['source_warnings'], len(cases))
         self.assertEqual(after_valid['accounts'], 1)
         self.assertEqual(after_valid['rows']['booking'], 1)
+
+
+class DuplicateDecisionPersistenceTests(unittest.TestCase):
+    def test_overlapping_imports_preserve_keep_and_discard_after_reopen(self):
+        original = booking('-10', memo='Original')
+        ambiguous = booking('-10', memo='Other reference')
+        overlap = booking('-20', memo='Unique overlap')
+        batch = modern(A, original, ambiguous, overlap)
+
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            path = root / 'review.sqlite3'
+            (root / 'first.csv').write_bytes(modern(A, original, overlap))
+            bootstrap(path, root)
+
+            with closing(existing_ledger(path)) as db:
+                initial = {r['memo']: r['id'] for r in dashboard(db)['tx']}
+                self.assertTrue(import_source(db, 'second.csv', batch))
+                scan(db)
+                pending = {r['memo']: r['id'] for r in dashboard(db)['tx']
+                           if r['status'] == 'pending'}
+                self.assertEqual(set(pending), {'Original', 'Other reference'})
+                kept, discarded = pending['Original'], pending['Other reference']
+                self.assertEqual([tuple(r) for r in db.execute(
+                    'SELECT booking_id, candidate_id, exact_fingerprint '
+                    'FROM duplicate_candidates ORDER BY booking_id'
+                )], [(kept, initial['Original'], 1), (discarded, initial['Original'], 0)])
+                apply(db, dict(op='duplicate', ids=[kept], keep=True))
+                apply(db, dict(op='duplicate', ids=[discarded], keep=False))
+
+            with closing(existing_ledger(path)) as db:
+                statuses = {**dict.fromkeys(initial.values(), 'active'),
+                            kept: 'active', discarded: 'excluded'}
+                for source, blob, imported in (
+                    ('renamed-copy.csv', batch, False),
+                    ('third.csv', modern(A, overlap, start='02.01.2025'), True),
+                ):
+                    with self.subTest(source=source):
+                        self.assertEqual(import_source(db, source, blob), imported)
+                        scan(db)
+                        view = dashboard(db)
+                        by_id = {r['id']: r for r in view['tx']}
+                        self.assertEqual({i: r['status'] for i, r in by_id.items()}, statuses)
+                        self.assertEqual(view['expenses'], 4000)
+                        for booking_id, keep in ((kept, True), (discarded, False)):
+                            decision = by_id[booking_id]['decision']
+                            self.assertEqual((decision['op'], decision['keep']), ('duplicate', keep))
+                self.assertEqual(summary(db)['sources'], 3)
+                self.assertEqual([tuple(r) for r in db.execute(
+                    "SELECT outcome, booking_id FROM source_rows AS r "
+                    "JOIN sources AS s ON s.id = r.source_id WHERE s.name = 'third.csv'"
+                )], [('overlap', initial['Unique overlap'])])
 
 
 if __name__ == '__main__':
